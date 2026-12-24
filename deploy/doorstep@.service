@@ -1,0 +1,17 @@
+# One process for each shop. Copy to ~/.config/systemd/user/ and start with: systemctl --user enable --now doorstep@maa-tara
+[Unit]
+Description=Doorstep shop %i
+
+[Service]
+Environment=DOORSTEP_DATA=%h/.local/share/doorstep-shops/%i
+# ANTHROPIC_API_KEY=... goes in this file (chmod 600). Without it, everything but photo reading works.
+EnvironmentFile=-%h/.config/doorstep/env
+ExecStart=/usr/bin/python3 %h/doorstep/doorstep.py serve
+Restart=on-failure
+RestartSec=5
+UMask=0077
+MemoryMax=300M
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

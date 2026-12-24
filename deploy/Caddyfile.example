@@ -1,0 +1,10 @@
+# One name for each shop; Caddy gets the HTTPS certificates by itself. The ports are those that `doorstep.py shops` prints.
+maa-tara.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8801
+}
+
+nabin-stores.example.com {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8802
+}
